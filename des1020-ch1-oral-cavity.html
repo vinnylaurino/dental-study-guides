@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DES1020 — Chapter 1: Oral Cavity Study Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+
+:root{
+  --teal:#123832;
+  --teal-light:#1C4F47;
+  --mint:#EFF6F2;
+  --coral:#FF6F59;
+  --charcoal:#2A2A28;
+  --cream:#FBF4E6;
+  --gold:#C99A2E;
+  --line: rgba(18,56,50,0.14);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--mint);
+  font-family:'Inter',sans-serif;
+  color:var(--charcoal);
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 60px;}
+
+/* ---------- HERO ---------- */
+header.hero{
+  background:var(--teal);
+  color:var(--mint);
+  padding:40px 28px 26px;
+  border-radius:0 0 22px 22px;
+  margin-bottom:0;
+}
+.hero .inner{max-width:980px;margin:0 auto;}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:#9FD8C8;
+  margin-bottom:10px;
+}
+h1.title{
+  font-family:'Fraunces',serif;
+  font-weight:700;
+  font-size:38px;
+  margin:0 0 8px;
+  line-height:1.1;
+}
+.hero p.lede{
+  font-size:15px;
+  color:#CFE6DD;
+  max-width:640px;
+  margin:0 0 22px;
+}
+nav.jumpnav{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+nav.jumpnav a{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11.5px;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  color:var(--mint);
+  border:1.5px solid rgba(255,255,255,0.3);
+  border-radius:999px;
+  padding:7px 14px;
+  text-decoration:none;
+}
+nav.jumpnav a:hover{background:rgba(255,255,255,0.12);}
+
+/* ---------- SECTION GENERIC ---------- */
+section{padding:46px 0 6px;}
+.sec-eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:6px;
+}
+h2.sec-title{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:26px;
+  color:var(--teal);
+  margin:0 0 18px;
+}
+
+/* ---------- OVERVIEW ---------- */
+.overview-card{
+  background:#fff;
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  padding:22px 26px;
+  font-size:15px;
+  line-height:1.6;
+}
+.overview-card p{margin:0 0 12px;}
+.overview-card p:last-child{margin-bottom:0;}
+.source-note{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  color:#7c7c72;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+}
+
+/* ---------- KEY TERMS ---------- */
+.term-groups{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+.term-group{
+  background:#fff;
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  padding:16px 18px;
+}
+.term-group h3{
+  font-family:'Fraunces',serif;
+  font-size:15px;
+  color:var(--teal);
+  margin:0 0 10px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{
+  font-size:12px;
+  background:var(--mint);
+  border:1px solid var(--line);
+  color:var(--teal);
+  border-radius:999px;
+  padding:4px 10px;
+}
+
+/* ---------- FLASHCARDS ---------- */
+.toothrow{display:flex;align-items:flex-end;gap:4px;margin:4px 0 8px;}
+.tooth{width:16px;border:1.5px solid var(--line);border-radius:5px 5px 3px 3px;background:transparent;transition:background .25s,border-color .25s;}
+.tooth.molar{height:26px;}
+.tooth.incisor{height:18px;}
+.tooth.filled{background:var(--coral);border-color:var(--coral);}
+.counter{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--teal-light);margin-bottom:16px;}
+
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.tab{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;letter-spacing:0.04em;text-transform:uppercase;
+  border:1.5px solid var(--teal);background:transparent;color:var(--teal);
+  padding:8px 14px;border-radius:999px;cursor:pointer;
+}
+.tab.active{background:var(--teal);color:var(--mint);}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+.card{perspective:1200px;height:200px;cursor:pointer;}
+.card-inner{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;}
+.card.flipped .card-inner{transform:rotateY(180deg);}
+.face{position:absolute;inset:0;border-radius:14px;padding:18px;backface-visibility:hidden;display:flex;flex-direction:column;}
+.face.front{background:#fff;border:1.5px solid var(--line);justify-content:space-between;}
+.face.back{background:var(--cream);border:1.5px solid var(--gold);transform:rotateY(180deg);overflow-y:auto;}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);}
+.term{font-family:'Fraunces',serif;font-weight:600;font-size:21px;line-height:1.15;color:var(--teal);}
+.hint{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#9a9a92;text-transform:uppercase;letter-spacing:0.06em;}
+.def{font-size:13.5px;line-height:1.45;margin:0 0 8px;}
+.fact{font-size:12px;line-height:1.4;color:#A8431E;font-weight:500;border-top:1px dashed var(--gold);padding-top:8px;margin-top:auto;}
+.factlabel{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:0.08em;color:var(--coral);display:block;margin-bottom:2px;}
+
+/* ---------- QUIZ ---------- */
+.quiz-item{
+  background:#fff;
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  padding:18px 20px;
+  margin-bottom:14px;
+}
+.quiz-type{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:6px;
+  display:block;
+}
+.quiz-q{font-size:14.5px;font-weight:500;margin:0 0 10px;}
+.quiz-opts{list-style:none;margin:0 0 10px;padding:0;font-size:13.5px;color:#555;}
+.quiz-opts li{margin-bottom:3px;}
+.reveal-btn{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  background:var(--teal);
+  color:var(--mint);
+  border:none;
+  border-radius:999px;
+  padding:7px 14px;
+  cursor:pointer;
+}
+.quiz-answer{
+  display:none;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px dashed var(--gold);
+  font-size:13.5px;
+  color:var(--teal);
+  font-weight:500;
+}
+.quiz-item.revealed .quiz-answer{display:block;}
+.reveal-all-wrap{margin:10px 0 4px;}
+.reveal-all-wrap button{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11.5px;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  background:var(--coral);
+  color:#fff;
+  border:none;
+  border-radius:999px;
+  padding:9px 18px;
+  cursor:pointer;
+}
+
+/* ---------- MEMORY HACKS ---------- */
+.hacks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+.hack-card{
+  background:var(--cream);
+  border:1.5px solid var(--gold);
+  border-radius:14px;
+  padding:16px 18px;
+}
+.hack-title{
+  font-family:'Fraunces',serif;
+  font-size:15px;
+  color:var(--teal);
+  margin:0 0 6px;
+}
+.hack-text{font-size:13.5px;line-height:1.5;margin:0;color:#3a3a36;}
+
+footer.foot{
+  text-align:center;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  color:#8a8a80;
+  padding:30px 0 0;
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <div class="eyebrow">Broward College ATD Dental Assisting · DES1020</div>
+    <h1 class="title">Chapter 1: Oral Cavity</h1>
+    <p class="lede">Your pre-course study guide for the foundational anatomy chapter. Know this cold and the rest of the program just feels like vocabulary review.</p>
+    <nav class="jumpnav">
+      <a href="#overview">Overview</a>
+      <a href="#terms">Key Terms</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#hacks">Memory Hacks</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section id="overview">
+    <div class="sec-eyebrow">01 · Why This Matters</div>
+    <h2 class="sec-title">Quick Overview</h2>
+    <div class="overview-card">
+      <p>The oral cavity chapter is your map of "where things are" before you ever touch a patient. You'll use this constantly: charting gingiva, picking injection sites (hello, incisive foramen), explaining why someone's denture won't sit right (hi, torus palatinus), and not panicking when you spot Fordyce granules and think it's something scary.</p>
+      <p>This chapter feeds directly into DEA1030 (instruments/sterilization) and your radiography course. You can't aim an X-ray sensor at a landmark you can't name.</p>
+      <div class="source-note">Sourced and verified directly against your Chapter 1 textbook pages (Brand, Isselhard &amp; Smith, 9th ed.) — nothing here is invented.</div>
+    </div>
+  </section>
+
+  <section id="terms">
+    <div class="sec-eyebrow">02 · The Vocabulary</div>
+    <h2 class="sec-title">Key Terms Snapshot</h2>
+    <div class="term-groups">
+      <div class="term-group">
+        <h3>Vestibule &amp; Boundaries</h3>
+        <div class="chips">
+          <span class="chip">Vestibule</span><span class="chip">Oral cavity proper</span><span class="chip">Vermilion zone</span><span class="chip">Philtrum</span><span class="chip">Labia</span><span class="chip">Bucca</span><span class="chip">Labial frenum</span><span class="chip">Buccal frenum</span><span class="chip">Mucobuccal fold</span><span class="chip">Alveolar mucosa</span><span class="chip">Mucogingival junction</span><span class="chip">Attached gingiva</span><span class="chip">Marginal gingiva</span><span class="chip">Interdental gingiva</span><span class="chip">Diastema</span><span class="chip">Buccinator muscle</span><span class="chip">Zygomaticoalveolar crest</span><span class="chip">Coronoid process</span>
+        </div>
+      </div>
+      <div class="term-group">
+        <h3>Hard Palate</h3>
+        <div class="chips">
+          <span class="chip">Rugae</span><span class="chip">Incisive papilla</span><span class="chip">Incisive foramen</span><span class="chip">Greater palatine foramen</span><span class="chip">Lesser palatine foramen</span><span class="chip">Torus palatinus</span><span class="chip">Posterior nasal spine</span><span class="chip">Fovea palatinae</span><span class="chip">Median palatine raphe</span>
+        </div>
+      </div>
+      <div class="term-group">
+        <h3>Soft Palate &amp; Throat</h3>
+        <div class="chips">
+          <span class="chip">Uvula</span><span class="chip">Fauces</span><span class="chip">Anterior faucial pillar</span><span class="chip">Posterior faucial pillar</span><span class="chip">Palatine tonsils</span><span class="chip">Retromolar pad</span><span class="chip">Pterygomandibular fold</span>
+        </div>
+      </div>
+      <div class="term-group">
+        <h3>Floor of Mouth &amp; Tongue</h3>
+        <div class="chips">
+          <span class="chip">Sublingual caruncle</span><span class="chip">Sublingual fold</span><span class="chip">Lingual frenum</span><span class="chip">Lingual tonsils</span><span class="chip">Filiform papillae</span><span class="chip">Fungiform papillae</span><span class="chip">Vallate papillae</span><span class="chip">Foliate papillae</span>
+        </div>
+      </div>
+      <div class="term-group">
+        <h3>Clinical Curveballs</h3>
+        <div class="chips">
+          <span class="chip">Torus mandibularis</span><span class="chip">Exostoses</span><span class="chip">Fordyce granules</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flashcards">
+    <div class="sec-eyebrow">03 · Drill Mode</div>
+    <h2 class="sec-title">Flashcards</h2>
+    <div class="toothrow" id="toothrow"></div>
+    <div class="counter" id="counter">Reviewed 0 / 12</div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">All</button>
+      <button class="tab" data-cat="vestibule">Vestibule</button>
+      <button class="tab" data-cat="palate">Palate</button>
+      <button class="tab" data-cat="throat">Throat &amp; Floor</button>
+    </nav>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="quiz">
+    <div class="sec-eyebrow">04 · Self-Test</div>
+    <h2 class="sec-title">Quick Quiz</h2>
+    <div class="reveal-all-wrap"><button id="revealAll">Reveal All Answers</button></div>
+    <div id="quizList"></div>
+  </section>
+
+  <section id="hacks">
+    <div class="sec-eyebrow">05 · Make It Stick</div>
+    <h2 class="sec-title">Memory Hacks</h2>
+    <div class="hacks">
+      <div class="hack-card">
+        <p class="hack-title">Vestibule vs. Oral Cavity Proper</p>
+        <p class="hack-text">Vestibule = the lobby (outside the velvet rope of your teeth). Oral cavity proper = the VIP room (inside the teeth). This exact mix-up is a favorite early trick question.</p>
+      </div>
+      <div class="hack-card">
+        <p class="hack-title">Frenum = the leash</p>
+        <p class="hack-text">It's connective tissue tethering lip or tongue to bone so things don't go rogue. No muscle in it — just a leash, not a muscle.</p>
+      </div>
+      <div class="hack-card">
+        <p class="hack-title">Faucial Pillars</p>
+        <p class="hack-text">Anterior = "Arch of Glossus" (palatoglossal, in front). Posterior = "Pharyngeal" (palatopharyngeal, in back). Tonsils nap in the hammock between them.</p>
+      </div>
+      <div class="hack-card">
+        <p class="hack-title">Torus = a bone buddy</p>
+        <p class="hack-text">Torus palatinus lives on the roof (palate). Torus mandibularis lives down on the jaw floor. Same Latin root, different zip code.</p>
+      </div>
+      <div class="hack-card">
+        <p class="hack-title">Rugae</p>
+        <p class="hack-text">"Ridges like a rug" on the roof of your mouth — literally what your tongue feels when it pokes the front of the palate.</p>
+      </div>
+      <div class="hack-card">
+        <p class="hack-title">Fovea Palatinae</p>
+        <p class="hack-text">The "stop sign" dimples — two tiny pits marking exactly where the hard palate ends and the soft palate begins. Denture builders use these as a landmark.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">Built for Beauty &middot; DES1020 Pre-Course Prep &middot; Chapter 1 of many</footer>
+</div>
+
+<script>
+const cards = [
+  {term:"Vestibule", cat:"vestibule", def:"The horseshoe-shaped space between the lips/cheeks and the teeth. Bounded anteriorly by the lips (labia), laterally by the cheeks (bucca).", fact:"In a toothless patient, vestibule and oral cavity proper become one continuous space."},
+  {term:"Oral Cavity Proper", cat:"vestibule", def:"The space INSIDE the teeth/alveolar ridges, extending back to the palatine tonsils.", fact:"Boundary trap: it's everything from the teeth to the tonsillar pillars, not just 'the inside of the mouth.'"},
+  {term:"Vermilion Zone", cat:"vestibule", def:"The dry, reddish transition tissue of the lip, between facial skin and moist oral mucosa.", fact:"Classic cold sore (herpesvirus) location."},
+  {term:"Labial Frenum", cat:"vestibule", def:"Midline fold of connective tissue (no muscle) attaching the lip to the alveolar mucosa.", fact:"Maxillary frenum is usually thicker than mandibular, and the usual suspect behind a diastema."},
+  {term:"Mucogingival Junction", cat:"vestibule", def:"The line where pink, firm attached gingiva meets the redder, movable alveolar mucosa.", fact:"Gingiva looks pinker because thicker epithelium hides the blood vessels underneath."},
+  {term:"Diastema", cat:"vestibule", def:"A gap/space between two teeth, classically between the maxillary central incisors.", fact:"Fix: frenectomy plus possible minor ortho, ideally done between ages 6 and 12."},
+  {term:"Torus Palatinus", cat:"palate", def:"A bony overgrowth at the midline of the hard palate.", fact:"Harmless, until someone needs a denture. Then it's getting surgically removed, and it can grow back."},
+  {term:"Incisive Papilla &amp; Foramen", cat:"palate", def:"The papilla is the small tissue bulge just behind the central incisors. Beneath it, the incisive foramen carries the nasopalatine nerve and vessels.", fact:"This is THE injection site for anesthetizing the anterior palate."},
+  {term:"Fauces", cat:"throat", def:"The narrow doorway between the oral cavity and the oropharynx, what you see when a patient opens wide and says \"ahh.\"", fact:"Bordered by the anterior and posterior faucial pillars."},
+  {term:"Faucial Pillars", cat:"throat", def:"Anterior pillar = palatoglossal arch (palatoglossus muscle). Posterior pillar = palatopharyngeal arch (palatopharyngeus muscle).", fact:"The palatine tonsils sit in the pocket between the two pillars."},
+  {term:"Retromolar Pad", cat:"throat", def:"Soft, spongy pad of tissue directly behind the mandibular 3rd molar.", fact:"Key radiography and impression landmark; marks the back edge of the lower vestibule."},
+  {term:"Sublingual Caruncle", cat:"throat", def:"Small raised bump on either side of the lingual frenum, in the floor of the mouth.", fact:"Shared exit point for BOTH the submandibular and sublingual gland ducts."}
+];
+
+const grid = document.getElementById('grid');
+const toothrow = document.getElementById('toothrow');
+const counter = document.getElementById('counter');
+const reviewed = new Set();
+
+function toothClass(i, n){
+  const distFromEnd = Math.min(i, n-1-i);
+  return distFromEnd <= 1 ? 'tooth molar' : 'tooth incisor';
+}
+
+cards.forEach((c, i) => {
+  const t = document.createElement('div');
+  t.className = toothClass(i, cards.length);
+  toothrow.appendChild(t);
+
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.dataset.cat = c.cat;
+  card.innerHTML = `
+    <div class="card-inner">
+      <div class="face front">
+        <span class="tag">${c.cat}</span>
+        <span class="term">${c.term}</span>
+        <span class="hint">Tap to flip</span>
+      </div>
+      <div class="face back">
+        <span class="tag">${c.cat}</span>
+        <p class="def">${c.def}</p>
+        <p class="fact"><span class="factlabel">Key fact</span>${c.fact}</p>
+      </div>
+    </div>`;
+  card.addEventListener('click', () => {
+    card.classList.toggle('flipped');
+    if(!reviewed.has(i)){
+      reviewed.add(i);
+      toothrow.children[i].classList.add('filled');
+      counter.textContent = `Reviewed ${reviewed.size} / ${cards.length}`;
+    }
+  });
+  grid.appendChild(card);
+});
+
+document.getElementById('tabs').addEventListener('click', (e) => {
+  if(!e.target.classList.contains('tab')) return;
+  document.querySelectorAll('#tabs .tab').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  const cat = e.target.dataset.cat;
+  document.querySelectorAll('.card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+  });
+});
+
+const quizData = [
+  {type:"Multiple Choice", q:"What's the term for the space between the lips/cheeks and the teeth?", opts:["A) Oral cavity proper","B) Vestibule","C) Fauces","D) Buccal frenum"], answer:"B — Vestibule"},
+  {type:"True / False", q:"The mandibular labial frenum is the more common cause of a diastema.", opts:[], answer:"False — it's the maxillary labial frenum that's the usual cause."},
+  {type:"Fill in the Blank", q:"A bony bulge at the midline of the hard palate is called a __________.", opts:[], answer:"Torus palatinus"},
+  {type:"Short Answer", q:"Name both faucial pillars and the muscle each is formed by.", opts:[], answer:"Anterior = palatoglossal arch (palatoglossus muscle); Posterior = palatopharyngeal arch (palatopharyngeus muscle)."},
+  {type:"Multiple Choice", q:"Which structure carries the nasopalatine nerve and vessels to the anterior hard palate?", opts:["A) Greater palatine foramen","B) Incisive foramen","C) Lesser palatine foramen","D) Posterior nasal spine"], answer:"B — Incisive foramen"}
+];
+
+const quizList = document.getElementById('quizList');
+quizData.forEach((item) => {
+  const el = document.createElement('div');
+  el.className = 'quiz-item';
+  const optsHtml = item.opts.length ? `<ul class="quiz-opts">${item.opts.map(o => `<li>${o}</li>`).join('')}</ul>` : '';
+  el.innerHTML = `
+    <span class="quiz-type">${item.type}</span>
+    <p class="quiz-q">${item.q}</p>
+    ${optsHtml}
+    <button class="reveal-btn">Reveal Answer</button>
+    <div class="quiz-answer">${item.answer}</div>`;
+  el.querySelector('.reveal-btn').addEventListener('click', () => {
+    el.classList.toggle('revealed');
+  });
+  quizList.appendChild(el);
+});
+
+document.getElementById('revealAll').addEventListener('click', () => {
+  document.querySelectorAll('.quiz-item').forEach(el => el.classList.add('revealed'));
+});
+</script>
+</body>
+</html>

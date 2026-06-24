@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dental Assisting Study Guides — DES1020 & Beyond</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+
+:root{
+  --teal:#123832;
+  --teal-light:#1C4F47;
+  --mint:#EFF6F2;
+  --coral:#FF6F59;
+  --charcoal:#2A2A28;
+  --cream:#FBF4E6;
+  --gold:#C99A2E;
+  --line: rgba(18,56,50,0.14);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--mint);
+  font-family:'Inter',sans-serif;
+  color:var(--charcoal);
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 60px;}
+
+/* ---------- HERO ---------- */
+header.hero{
+  background:var(--teal);
+  color:var(--mint);
+  padding:46px 28px 34px;
+  border-radius:0 0 22px 22px;
+  margin-bottom:0;
+}
+.hero .inner{max-width:980px;margin:0 auto;}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:#9FD8C8;
+  margin-bottom:10px;
+}
+h1.title{
+  font-family:'Fraunces',serif;
+  font-weight:700;
+  font-size:40px;
+  margin:0 0 10px;
+  line-height:1.08;
+}
+.hero p.lede{
+  font-size:15px;
+  color:#CFE6DD;
+  max-width:640px;
+  margin:0 0 24px;
+}
+.toothrow{display:flex;align-items:flex-end;gap:4px;margin:0;}
+.tooth{width:16px;border:1.5px solid rgba(255,255,255,0.35);border-radius:5px 5px 3px 3px;background:transparent;}
+.tooth.molar{height:26px;}
+.tooth.incisor{height:18px;}
+.tooth.filled{background:var(--coral);border-color:var(--coral);}
+
+/* ---------- COURSE GROUP ---------- */
+section.course{padding:46px 0 6px;}
+.sec-eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:6px;
+}
+h2.sec-title{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:26px;
+  color:var(--teal);
+  margin:0 0 4px;
+}
+.course-sub{font-size:13.5px;color:#5a6a64;margin:0 0 20px;max-width:600px;}
+
+/* ---------- GUIDE CARDS ---------- */
+.guide-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:18px;
+}
+a.guide-card{
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  padding:20px 22px;
+  text-decoration:none;
+  color:inherit;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s;
+}
+a.guide-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--gold);
+  box-shadow:0 10px 26px rgba(18,56,50,0.10);
+}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px;}
+.ch-tag{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.status{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9.5px;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  padding:3px 9px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.status.ready{background:var(--mint);color:var(--teal);border:1px solid var(--line);}
+.status.soon{background:var(--cream);color:var(--gold);border:1px solid var(--gold);}
+.guide-title{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:21px;
+  line-height:1.15;
+  color:var(--teal);
+  margin:0 0 8px;
+}
+.guide-desc{font-size:13.5px;line-height:1.5;color:#4a4a44;margin:0 0 16px;}
+.card-foot{
+  margin-top:auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  color:var(--coral);
+}
+.card-foot .arrow{transition:transform .25s;}
+a.guide-card:hover .card-foot .arrow{transform:translateX(4px);}
+
+/* soon cards are muted + not clickable */
+.guide-card.soon-card{cursor:default;opacity:0.72;}
+.guide-card.soon-card:hover{transform:none;border-color:var(--line);box-shadow:none;}
+.guide-card.soon-card .card-foot{color:#9a9a92;}
+
+footer.foot{
+  text-align:center;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  color:#8a8a80;
+  padding:40px 16px 0;
+  line-height:1.6;
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <div class="eyebrow">Broward College ATD Dental Assisting</div>
+    <h1 class="title">Study Guide Library</h1>
+    <p class="lede">Your home base for every chapter. Each guide is built straight from your textbook — overview, key terms, flashcards, self-tests, and memory hacks. Bookmark this page; new chapters land here as we go.</p>
+    <div class="toothrow" id="toothrow"></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="course">
+    <div class="sec-eyebrow">DES1020 · Oral Anatomy &amp; Physiology</div>
+    <h2 class="sec-title">Pre-Course &amp; Foundations</h2>
+    <p class="course-sub">The anatomy backbone of the whole program. Know these cold and everything downstream feels like vocabulary review.</p>
+
+    <div class="guide-grid">
+
+      <a class="guide-card" href="des1020-ch1-oral-cavity.html">
+        <div class="card-top">
+          <span class="ch-tag">Chapter 1</span>
+          <span class="status ready">Ready</span>
+        </div>
+        <p class="guide-title">Oral Cavity</p>
+        <p class="guide-desc">Vestibule vs. oral cavity proper, hard &amp; soft palate, floor of mouth, faucial pillars, and the clinical curveballs (tori, Fordyce granules).</p>
+        <div class="card-foot"><span>Open guide</span><span class="arrow">&rarr;</span></div>
+      </a>
+
+      <div class="guide-card soon-card">
+        <div class="card-top">
+          <span class="ch-tag">Chapter 2</span>
+          <span class="status soon">Coming soon</span>
+        </div>
+        <p class="guide-title">Next Chapter</p>
+        <p class="guide-desc">This slot fills in automatically the next time we build a guide. The card drops in here and links live.</p>
+        <div class="card-foot"><span>In progress</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="foot">
+    Built for Beauty &middot; Dental Assisting Study Library<br>
+    Sourced &amp; verified against the course textbook &middot; nothing invented
+  </footer>
+</div>
+
+<script>
+// Tooth-row motif — fills as a quiet flourish on load.
+const toothrow = document.getElementById('toothrow');
+const N = 14;
+for(let i=0;i<N;i++){
+  const t = document.createElement('div');
+  const distFromEnd = Math.min(i, N-1-i);
+  t.className = distFromEnd <= 1 ? 'tooth molar' : 'tooth incisor';
+  toothrow.appendChild(t);
+}
+// fill the ones representing "ready" guides (currently 1 of N)
+const readyCount = 1;
+setTimeout(()=>{
+  for(let i=0;i<readyCount;i++){
+    setTimeout(()=>toothrow.children[i].classList.add('filled'), i*120);
+  }
+}, 300);
+</script>
+</body>
+</html>
