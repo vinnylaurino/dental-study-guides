@@ -211,7 +211,6 @@ footer.foot{
 </div>
 
 <script>
-// Tooth-row motif — fills as a quiet flourish on load.
 const toothrow = document.getElementById('toothrow');
 const N = 14;
 for(let i=0;i<N;i++){
@@ -220,7 +219,6 @@ for(let i=0;i<N;i++){
   t.className = distFromEnd <= 1 ? 'tooth molar' : 'tooth incisor';
   toothrow.appendChild(t);
 }
-// fill the ones representing "ready" guides (currently 1 of N)
 const readyCount = 1;
 setTimeout(()=>{
   for(let i=0;i<readyCount;i++){
