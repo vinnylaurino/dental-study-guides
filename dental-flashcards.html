@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DES1020 Flashcard Drill — Abbreviations & Units 2–4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+
+:root{
+  --teal:#123832;
+  --teal-light:#1C4F47;
+  --mint:#EFF6F2;
+  --coral:#FF6F59;
+  --charcoal:#2A2A28;
+  --cream:#FBF4E6;
+  --gold:#C99A2E;
+  --green:#2e9e6b;
+  --red:#c0392b;
+  --line:rgba(18,56,50,0.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--mint);
+  font-family:'Inter',sans-serif;
+  color:var(--charcoal);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+header.hero{
+  background:var(--teal);
+  color:var(--mint);
+  padding:36px 28px 26px;
+  border-radius:0 0 22px 22px;
+}
+.hero .inner{max-width:660px;margin:0 auto;}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:#9FD8C8;
+  margin-bottom:8px;
+}
+h1.title{
+  font-family:'Fraunces',serif;
+  font-weight:700;
+  font-size:34px;
+  margin:0 0 6px;
+  line-height:1.1;
+}
+.hero .sub{
+  font-size:14px;
+  color:#CFE6DD;
+  margin:0;
+}
+
+.stage{
+  max-width:660px;
+  width:100%;
+  margin:0 auto;
+  padding:24px 16px 56px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;width:100%;}
+.chip{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  border:1.5px solid var(--teal);
+  background:transparent;
+  color:var(--teal);
+  border-radius:999px;
+  padding:7px 14px;
+  cursor:pointer;
+}
+.chip.active{background:var(--teal);color:var(--mint);}
+
+.progress{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  color:var(--teal-light);
+  margin-bottom:12px;
+  align-self:flex-start;
+}
+
+.scene{width:100%;height:340px;perspective:1200px;cursor:pointer;margin-bottom:8px;}
+.flashcard{
+  width:100%;height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.flashcard.flipped{transform:rotateY(180deg);}
+.face{
+  position:absolute;inset:0;
+  border-radius:16px;
+  padding:22px 26px;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.face.front{
+  background:#fff;
+  border:1.5px solid var(--line);
+  justify-content:space-between;
+}
+.face.back{
+  background:var(--cream);
+  border:1.5px solid var(--gold);
+  transform:rotateY(180deg);
+}
+.face-tag{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:10px;
+  flex-shrink:0;
+}
+.face-content{
+  flex:1;
+  overflow-y:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.face-content div{
+  max-height:260px;
+  overflow-y:auto;
+  text-align:center;
+  font-size:14.5px;
+  line-height:1.55;
+  white-space:pre-line;
+}
+.face.front .face-content div{
+  font-family:'Fraunces',serif;
+  font-size:22px;
+  font-weight:600;
+  color:var(--teal);
+  line-height:1.2;
+  white-space:normal;
+}
+.hint{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  color:#9a9a92;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  text-align:center;
+  flex-shrink:0;
+}
+
+.controls{
+  display:flex;
+  gap:8px;
+  margin-bottom:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+  width:100%;
+}
+.ctrl{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  border:1.5px solid var(--teal);
+  background:transparent;
+  color:var(--teal);
+  border-radius:999px;
+  padding:9px 16px;
+  cursor:pointer;
+}
+.ctrl:active{opacity:.8;}
+.ctrl.know{background:var(--green);border-color:var(--green);color:#fff;}
+.ctrl.dontknow{background:var(--red);border-color:var(--red);color:#fff;}
+.ctrl.shuffle{background:var(--coral);border-color:var(--coral);color:#fff;}
+
+.score{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11.5px;
+  color:#7a7a72;
+  text-align:center;
+  margin-top:10px;
+}
+.score .g{color:var(--green);font-weight:600;}
+.score .r{color:var(--red);font-weight:600;}
+
+@media(max-width:480px){
+  .scene{height:380px;}
+  .face.front .face-content div{font-size:18px;}
+  .face-content div{font-size:13px;}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <div class="eyebrow">Broward College ATD Dental Assisting &middot; DES1020</div>
+    <h1 class="title">Flashcard Drill</h1>
+    <p class="sub">Abbreviations &middot; Units 2, 3 &amp; 4 &nbsp;&middot;&nbsp; tap to flip &nbsp;&middot;&nbsp; &larr; &rarr; to navigate &nbsp;&middot;&nbsp; space to flip</p>
+  </div>
+</header>
+
+<div class="stage">
+  <div class="filters" id="filters"></div>
+  <div class="progress" id="progress"></div>
+
+  <div class="scene" id="scene">
+    <div class="flashcard" id="card">
+      <div class="face front">
+        <div class="face-tag" id="tagF"></div>
+        <div class="face-content"><div id="frontText"></div></div>
+        <div class="hint">tap to flip</div>
+      </div>
+      <div class="face back">
+        <div class="face-tag" id="tagB"></div>
+        <div class="face-content"><div id="backText"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl" id="prev">&larr; Prev</button>
+    <button class="ctrl dontknow" id="miss">&times; Still learning</button>
+    <button class="ctrl know" id="got">&check; Got it</button>
+    <button class="ctrl" id="next">Next &rarr;</button>
+  </div>
+  <div class="controls">
+    <button class="ctrl shuffle" id="shuffle">Shuffle</button>
+    <button class="ctrl" id="missedOnly">Review missed</button>
+    <button class="ctrl" id="reset">Reset</button>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+
+<script>
+const DECK = [
+// ===== ABBREVIATIONS =====
+{u:"Abbreviations", q:"DDS", a:"Doctor of Dental Surgery — a licensed dentist responsible for comprehensive oral healthcare: preventing, diagnosing, and treating diseases of the teeth and gums."},
+{u:"Abbreviations", q:"DMD", a:"Doctor of Medical Dentistry — a licensed dentist with the same education, training, licensing exams, and scope of practice as a DDS. The degree name differs; the job does not."},
+{u:"Abbreviations", q:"CRDH", a:"Certified Registered Dental Hygienist — a licensed oral healthcare professional specializing in preventive care and early detection of oral diseases."},
+{u:"Abbreviations", q:"RDH", a:"Registered Dental Hygienist — a licensed oral health professional who performs preventive care (cleanings, assessments) and educates patients on oral hygiene."},
+{u:"Abbreviations", q:"CDA", a:"Certified Dental Assistant — supports dentists during treatments, manages infection control, takes radiographs, and preps patients for procedures."},
+{u:"Abbreviations", q:"ADA", a:"American Dental Association"},
+{u:"Abbreviations", q:"ADAA", a:"American Dental Assistants Association"},
+{u:"Abbreviations", q:"HIA", a:"Health Information Administrator — manages patient health information, medical records, and healthcare data systems. Example: Receptionist."},
+{u:"Abbreviations", q:"HIT", a:"Health Information Technologist — manages and secures patient health data, ensuring efficient electronic health record systems. Example: Health Information Technician."},
+// ===== UNIT 2 =====
+{u:"Unit 2", q:"What was the first thing man did to treat an aching tooth?", a:"A savage used a stone to knock out the aching tooth."},
+{u:"Unit 2", q:"What were missing teeth first replaced with?", a:"Animal teeth."},
+{u:"Unit 2", q:"What lifestyle and diet changes in civilization result in tooth decay and disease?", a:"People became nomads and farmers. Their diet changed from mostly meat to wheat, barley, rye, and rice."},
+{u:"Unit 2", q:"What were \"tooth worms\"?", a:"Bad diet was thought to cause bad teeth. Tooth decay and periodontal disease were blamed on \"tooth worms.\""},
+{u:"Unit 2", q:"What was the one \"magical\" action that has true scientific reasoning?", a:"Took a tree sliver, jabbed the gums, and replaced the sliver."},
+{u:"Unit 2", q:"In ancient times, what were the \"drugs\" people turned to for dental help?", a:"Thymol, oil of cloves, crushed garlic, and crushed horseradish."},
+{u:"Unit 2", q:"How did the ancient Chinese treat toothaches?", a:"Acupuncture."},
+{u:"Unit 2", q:"What civilization truly contributed to the art of dentistry?", a:"Greeks, Romans, and Etruscans."},
+{u:"Unit 2", q:"Who was the \"Father of Medicine\"?", a:"Hippocrates."},
+{u:"Unit 2", q:"What areas of dentistry did Hippocrates write about?", a:"Eruption patterns, treating decay and gum disease, extracting teeth with forceps, and using wires to stabilize loose teeth and fractured jaws."},
+{u:"Unit 2", q:"What civilization had high regard for oral hygiene?", a:"The Romans."},
+{u:"Unit 2", q:"In the Middle Ages, who were the first dentists? Who replaced them and why?", a:"First: monks. Then barbers — the Pope ruled that blood was incompatible with priestly office."},
+{u:"Unit 2", q:"Who was the first person to draw the human body and differentiate between molars and premolars?", a:"Leonardo Da Vinci."},
+{u:"Unit 2", q:"Who was the \"Father of Modern Dentistry\" and in what century did he live?", a:"Pierre Fauchard, 18th century."},
+{u:"Unit 2", q:"What strides did Pierre Fauchard make in dentistry?", a:"Wrote the first dental book, believed in replacing missing teeth, made bridges from human teeth, and believed in cleaning decay."},
+{u:"Unit 2", q:"Which people made dentures for George Washington?", a:"John Baker and John Greenwood."},
+{u:"Unit 2", q:"What is Paul Revere's dental \"claim to fame\"?", a:"He used dental records to identify human remains."},
+{u:"Unit 2", q:"In what year was the world's first dental journal published?", a:"1839."},
+{u:"Unit 2", q:"What did Charles Goodyear invent? What was it used for?", a:"The vulcanization process for hardening rubber — used to create a base for false teeth in the mouth."},
+{u:"Unit 2", q:"Who established the first dental school and where?", a:"Horace Hayden and Chapin Harris — Baltimore College of Dental Surgery, Baltimore."},
+{u:"Unit 2", q:"What is the name of the Baltimore College of Dental Surgery today?", a:"School of Dentistry, University of Maryland."},
+{u:"Unit 2", q:"What does DDS stand for and when did the title originate?", a:"Doctor of Dental Surgery. Originated in 1840."},
+{u:"Unit 2", q:"Where and when was the first dental practice act enacted?", a:"Alabama, 1841."},
+{u:"Unit 2", q:"Who discovered nitrous oxide?", a:"Horace Wells, a Connecticut dentist — first demonstrated its pain-relieving effects in 1844."},
+{u:"Unit 2", q:"When was the ADA formed?", a:"1859."},
+{u:"Unit 2", q:"Where and when was the DMD degree originated?", a:"Harvard University Dental School, 1867."},
+{u:"Unit 2", q:"Which dentist hired the first dental assistant? What was the assistant called?", a:"Edmund Kells. Called \"Lady in attendance.\""},
+{u:"Unit 2", q:"Which dentist is known for classifying occlusion?", a:"Edward Hartley Angle."},
+{u:"Unit 2", q:"Who produced the first local anesthetic and what was the trade name?", a:"Alfred Einhorn produced procaine; trade name was Novocain."},
+{u:"Unit 2", q:"Which dentist invented the casting machine?", a:"William Taggart."},
+{u:"Unit 2", q:"Which dentist is known for classifying dental decay?", a:"G.V. Black."},
+{u:"Unit 2", q:"Who is the Father of Dental Hygiene?", a:"Alfred C. Fones."},
+{u:"Unit 2", q:"Who opened the world's first oral hygiene school?", a:"Alfred C. Fones."},
+{u:"Unit 2", q:"Who received the world's first dental hygiene license and when?", a:"Irene Newman, 1917."},
+{u:"Unit 2", q:"When and by whom was the ADAA founded?", a:"Juliet Southard, 1924."},
+{u:"Unit 2", q:"What is CODA? What does it do?", a:"Commission on Dental Accreditation of the ADA. Sets education standards and accredits dental education programs — including all DA, DH, and dental school requirements in the USA."},
+// ===== UNIT 3 =====
+{u:"Unit 3", q:"What is a dental healthcare delivery system (DHCDS)?", a:"A system in which healthcare is delivered to the public within the USA."},
+{u:"Unit 3", q:"What are the three basic components of the DHCDS?", a:"1. Private Healthcare\n2. Government/Public Dental Healthcare\n3. Non-Profit Dental Healthcare"},
+{u:"Unit 3", q:"What are the seven private dental healthcare options?", a:"1. Fee for Service\n2. Self-Pay or Insurance\n3. Alternative Payment Options\n4. Capitation\n5. HMO/DHMO (Managed Care)\n6. Barter System\n7. Encounter Fee Plan"},
+{u:"Unit 3", q:"What is dental managed care?", a:"A method to provide health coverage that encourages prevention; can limit frequency, type, and level of treatment, and controls reimbursement levels."},
+{u:"Unit 3", q:"Who is aided by public/government dental healthcare?", a:"Military personnel, federal prisons, veterans (with dental service-connected disabilities), and Native Americans (IHS)."},
+{u:"Unit 3", q:"Explain nonprofit dental healthcare and give examples.", a:"Healthcare for the public that does not seek profit. Examples: Give Kids A Smile, School-Based Dental Hygiene Clinics, religious institutions, Operation Smile."},
+{u:"Unit 3", q:"Explain the dental healthcare industry.", a:"The complex of preventive, remedial, and therapeutic services provided to the public by dentists and dental auxiliaries in private offices, hospitals, government agencies, voluntary agencies, and noninstitutionalized care facilities."},
+{u:"Unit 3", q:"List and describe the various roles of the dental healthcare team.", a:"Focus on health of teeth and surrounding soft tissues. Services range from prevention and treatment of dental diseases to replacing/repairing teeth and educating patients on oral health."},
+{u:"Unit 3", q:"What are the facets of the Patient's Bill of Rights?", a:"Right to respectful care, informed consent, privacy, access to medical records, participation in treatment decisions, and the right to refuse treatment."},
+{u:"Unit 3", q:"Name the factors that influence access to care within the DHCDS.", a:"Cost, insurance, provider availability, location, income, education, and transportation."},
+{u:"Unit 3", q:"List and describe the four emerging issues that impact the DHCD.", a:"1. Technology — evolving software and tools\n2. Epidemiology — spread of communicable diseases (TB, HIV/AIDS, STDs)\n3. Bioethics — data privacy and integrity\n4. Socioeconomics — inability to afford care or transportation"},
+// ===== UNIT 4 =====
+{u:"Unit 4", q:"Who is legally responsible for patients in the dental office?", a:"The dentist."},
+{u:"Unit 4", q:"Who is the accrediting body of all dental education in the United States?", a:"CODA (Commission on Dental Accreditation)."},
+{u:"Unit 4", q:"How many years does it take to become a dentist? Minimum for dental school alone?", a:"8–10 years total. Dental school minimum: 4 years (first 2 general science, last 2 clinical)."},
+{u:"Unit 4", q:"Do you need an undergraduate degree to enter dental school?", a:"Yes."},
+{u:"Unit 4", q:"What do D.D.S. and D.M.D. stand for?", a:"Doctor of Dental Surgery and Doctor of Dental Medicine."},
+{u:"Unit 4", q:"What are the nine dental specialties recognized by the ADA?", a:"1. Dental Public Health\n2. Endodontics\n3. Orthodontics\n4. Pedodontics\n5. Periodontics\n6. Prosthodontics\n7. Oral Pathology\n8. Oral & Maxillofacial Surgery\n9. Oral & Maxillofacial Radiology"},
+{u:"Unit 4", q:"What year was the National Board of Dental Examiners established?", a:"1928."},
+{u:"Unit 4", q:"Are state board requirements the same in each state?", a:"No."},
+{u:"Unit 4", q:"How often is the dental license renewed in Florida?", a:"Every 2 years."},
+{u:"Unit 4", q:"Who is exempt from licensure in Florida?", a:"Armed forces, federal agencies (VA, federal prisons), and those teaching at dental or dental hygiene schools."},
+{u:"Unit 4", q:"What does HIPAA stand for?", a:"Health Insurance Portability and Accountability Act."},
+{u:"Unit 4", q:"What does HIPAA cover?", a:"All medical records and individually identifiable health information used or disclosed by a covered provider — written, verbal, or electronic. Basis of the Privacy Rule."},
+{u:"Unit 4", q:"What are students required to do according to HIPAA?", a:"Complete HIPAA privacy training, pass the HIPAA quiz (80%+) before clinicals, always protect patient privacy, and never discuss patient info with unauthorized people."},
+{u:"Unit 4", q:"Is HIPAA only health-related?", a:"Yes — strictly focused on health-related information."},
+{u:"Unit 4", q:"What are the HIPAA penalties?", a:"Civil: $100/violation, up to $15,000/person/year.\nCriminal:\n• Up to $50K + 1 yr prison (obtaining/disclosing PHI)\n• Up to $100K + 5 yrs (false pretenses)\n• Up to $250K + 10 yrs (intent to sell/harm)"},
+{u:"Unit 4", q:"What is the difference between morals, ethics, and legal issues?", a:"Legal: settled by law — black and white, minimum standard.\nEthics: subject to interpretation — ask \"what should I do?\" — highest standard.\nMorals: personal values guiding behavior."},
+{u:"Unit 4", q:"Are professional and personal ethics the same?", a:"No. Personal ethics = moral compass for everyday life. Professional ethics = rules for professional conduct (confidentiality, conflict of interest)."},
+{u:"Unit 4", q:"What are the three main components of the ADA Code?", a:"1. Principles of Ethics (aspirational goals)\n2. Code of Professional Conduct (mandatory rules)\n3. Advisory Opinions (real-world interpretations)"},
+{u:"Unit 4", q:"What does each code of ethics deal with? Which are also legal issues?", a:"Autonomy, nonmaleficence, beneficence, justice, veracity, confidentiality.\nAlso legal: autonomy (informed consent), nonmaleficence (malpractice), justice (discrimination), veracity (fraud), confidentiality (HIPAA)."},
+{u:"Unit 4", q:"When a dental professional knows of another's illegal or unethical behavior, what is the course of action?", a:"Obligated to report to the appropriate reviewing agency instances of gross or continual faulty treatment."},
+{u:"Unit 4", q:"How should a professional CDA conduct themselves, including grooming?", a:"Professional attitude in everything — in and out of the office. Good health, good grooming, appropriate dress."},
+{u:"Unit 4", q:"Where are the headquarters of the ADA, ADAA, and ADHA?", a:"All three are headquartered in Chicago."},
+{u:"Unit 4", q:"What is the governing structure of the ADA? ADAA? ADHA?", a:"ADA: Board of Trustees — President-elect, 2 VPs, 17 trustees (one per district).\nADAA: President, President-elect, VP, Secretary, immediate past president + 15 trustees/14 districts.\nADHA: Board of Trustees — President, President-elect, VP, Treasurer, immediate past president, 12 district trustees."},
+{u:"Unit 4", q:"How many commissions does the ADA have? Name them.", a:"Two: Commission on Dental Accreditation (CODA) and Joint Commission on National Dental Examinations."},
+{u:"Unit 4", q:"What year did the ADA approve requirements for dental assisting education?", a:"1960."},
+{u:"Unit 4", q:"What is the difference between formal and on-the-job training?", a:"Formal: structured education in accredited programs. On-the-job: learning by working directly under a dentist in a dental office."},
+{u:"Unit 4", q:"What are expanded functions?", a:"Advanced clinical duties authorized beyond standard chairside assisting — e.g., applying pit and fissure sealants or topical anesthetics. Vary by state."},
+{u:"Unit 4", q:"Are expanded functions the same nationally?", a:"No — each state is different."},
+{u:"Unit 4", q:"What is a CDA?", a:"Certified Dental Assistant."},
+{u:"Unit 4", q:"What is an RDA?", a:"Registered Dental Assistant."},
+{u:"Unit 4", q:"What are the three CDA certifications?", a:"1. Radiation Health & Safety\n2. General Chairside\n3. Infection Control Exam"},
+{u:"Unit 4", q:"Who established the ADAA and when?", a:"Juliette Southard, 1924."},
+{u:"Unit 4", q:"What are the ADAA member benefits?", a:"Continuing education, workshops, legislative issues, awards/scholarships, insurance discounts, disability coverage, credit cards, journal, tripartite meetings."},
+{u:"Unit 4", q:"What educational level is issued to an entry-level dental assistant? Dental hygienist?", a:"DA: certificate or AS degree. Hygienist: AS degree, Bachelor's, and/or Master's degree."},
+{u:"Unit 4", q:"Are the tasks for dental hygienists the same nationally?", a:"No."},
+{u:"Unit 4", q:"What are the duties of a dental lab technician?", a:"Works directly with the dentist — creates dentures, veneers, crowns, prosthetics, and ortho appliances per dentist's written prescription."},
+{u:"Unit 4", q:"What are the educational requirements of a dental lab technician?", a:"2 years at an ADA-accredited school, apprenticeship, or commercial school."},
+{u:"Unit 4", q:"What does DANB stand for? What is it responsible for?", a:"Dental Assisting National Board. Administers the DANB exam, issues the CDA credential, handles certification renewal, and administers state-specific expanded function exams."}
+];
+
+const UNITS = ["All","Abbreviations","Unit 2","Unit 3","Unit 4"];
+let activeUnit = "All";
+let cards = [];
+let idx = 0;
+let status = {};
+let reviewMissed = false;
+
+try{ status = JSON.parse(localStorage.getItem('dentalFC') || '{}'); }catch(e){ status = {}; }
+function save(){ try{ localStorage.setItem('dentalFC', JSON.stringify(status)); }catch(e){} }
+const key = c => c.u + '|' + c.q;
+const el = id => document.getElementById(id);
+
+function buildFilters(){
+  const f = el('filters'); f.innerHTML = '';
+  UNITS.forEach(u => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (u===activeUnit?' active':'');
+    const n = u==='All' ? DECK.length : DECK.filter(c=>c.u===u).length;
+    b.textContent = u + ' (' + n + ')';
+    b.onclick = () => { activeUnit = u; reviewMissed = false; rebuild(); };
+    f.appendChild(b);
+  });
+}
+
+function rebuild(){
+  cards = DECK.filter(c => activeUnit==='All' || c.u===activeUnit);
+  if(reviewMissed) cards = cards.filter(c => status[key(c)]==='miss');
+  if(cards.length===0){ reviewMissed=false; cards = DECK.filter(c => activeUnit==='All' || c.u===activeUnit); }
+  idx = 0; buildFilters(); render(false);
+}
+
+function render(keepFlip){
+  const c = cards[idx];
+  const card = el('card');
+  if(!keepFlip) card.classList.remove('flipped');
+  el('tagF').textContent = c.u + ' · Question';
+  el('tagB').textContent = c.u + ' · Answer';
+  el('frontText').textContent = c.q;
+  el('backText').textContent = c.a;
+  el('progress').textContent = 'Card ' + (idx+1) + ' of ' + cards.length + (reviewMissed ? ' · reviewing missed' : '');
+  const got = cards.filter(x=>status[key(x)]==='got').length;
+  const miss = cards.filter(x=>status[key(x)]==='miss').length;
+  el('score').innerHTML = '<b class="g">' + got + ' got it</b> &nbsp;&middot;&nbsp; <b class="r">' + miss + ' still learning</b> &nbsp;&middot;&nbsp; ' + (cards.length-got-miss) + ' unseen';
+}
+
+function move(d){ idx = (idx + d + cards.length) % cards.length; render(false); }
+function mark(s){ status[key(cards[idx])] = s; save(); move(1); }
+
+el('scene').onclick = () => el('card').classList.toggle('flipped');
+el('prev').onclick = () => move(-1);
+el('next').onclick = () => move(1);
+el('got').onclick = () => mark('got');
+el('miss').onclick = () => mark('miss');
+el('shuffle').onclick = () => {
+  for(let i=cards.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [cards[i],cards[j]]=[cards[j],cards[i]];
+  }
+  idx=0; render(false);
+};
+el('reset').onclick = () => { status={}; save(); reviewMissed=false; rebuild(); };
+el('missedOnly').onclick = () => { reviewMissed = !reviewMissed; rebuild(); };
+document.addEventListener('keydown', e => {
+  if(e.key==='ArrowRight') move(1);
+  else if(e.key==='ArrowLeft') move(-1);
+  else if(e.key===' '){ e.preventDefault(); el('card').classList.toggle('flipped'); }
+});
+
+buildFilters(); rebuild();
+</script>
+</body>
+</html>

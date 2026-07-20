@@ -146,10 +146,19 @@ a.guide-card:hover{
 .card-foot .arrow{transition:transform .25s;}
 a.guide-card:hover .card-foot .arrow{transform:translateX(4px);}
 
-/* soon cards are muted + not clickable */
 .guide-card.soon-card{cursor:default;opacity:0.72;}
 .guide-card.soon-card:hover{transform:none;border-color:var(--line);box-shadow:none;}
 .guide-card.soon-card .card-foot{color:#9a9a92;}
+
+/* drill deck card accent */
+a.guide-card.deck-card{
+  border-color:var(--gold);
+  background:var(--cream);
+}
+a.guide-card.deck-card:hover{
+  border-color:var(--coral);
+  box-shadow:0 10px 26px rgba(18,56,50,0.12);
+}
 
 footer.foot{
   text-align:center;
@@ -200,6 +209,26 @@ footer.foot{
         <p class="guide-desc">This slot fills in automatically the next time we build a guide. The card drops in here and links live.</p>
         <div class="card-foot"><span>In progress</span></div>
       </div>
+
+    </div>
+  </section>
+
+  <section class="course">
+    <div class="sec-eyebrow">Practice Tools · Multi-Unit</div>
+    <h2 class="sec-title">Drill Decks</h2>
+    <p class="course-sub">Standalone flashcard sets that cut across units. Use these for rapid-fire review before tests — got-it / still-learning tracker saves to your browser.</p>
+
+    <div class="guide-grid">
+
+      <a class="guide-card deck-card" href="dental-flashcards.html">
+        <div class="card-top">
+          <span class="ch-tag">Abbrev &middot; Units 2 &ndash; 4</span>
+          <span class="status ready">Ready</span>
+        </div>
+        <p class="guide-title">Flashcard Drill</p>
+        <p class="guide-desc">94 cards covering dental abbreviations, history of dentistry, healthcare delivery, and the dental team &amp; ethics. Filter by unit, shuffle, and track what you know.</p>
+        <div class="card-foot"><span>Open deck</span><span class="arrow">&rarr;</span></div>
+      </a>
 
     </div>
   </section>
